@@ -14,6 +14,7 @@ Returns the time of the Kraken servers as an JSON object with the time in unix a
 const Kraken = require('kraken');
 
 const kraken = new Kraken();
+
 kraken.getTime((error, time) => {
   if (error) {
     console.log(error);
