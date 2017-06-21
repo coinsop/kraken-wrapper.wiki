@@ -20,7 +20,7 @@ kraken.getTime().then((time) => {
 }).catch(error => console.log(error));
 ```
 
-## getAssetInfo(asset, cb)
+## getAssetInfo(asset)
 
 Params
 
@@ -87,4 +87,67 @@ Example response:
      decimals: 8,
      display_decimals: 5 } }
 ```
+## getTradableAssetPairs({info, pair})
 
+Params
+
+info: 'all',  (required) could be all, leverage, fees, margin. 
+pair: 'all', (optional) comma delimited list of asset pairs to get info on
+
+Returns a Promise with an JSON Object of pair assets information
+
+### Usage
+
+```javascript
+const Kraken = require('kraken');
+
+const kraken = new Kraken();
+
+kraken.getTradableAssetPairs({ info: 'all', pair: 'ETHUSD,XRPUSD' }).then((response) => {
+  console.log(response);
+}).catch(error => { console.log(error) });
+```
+
+Example response:
+
+```
+{"DASHUSD": {"altname": "DASHUSD","aclass_base": "currency","base": "DASH",
+ "aclass_quote": "currency","quote": "ZUSD","lot": "unit","pair_decimals": 5,
+ "lot_decimals": 8,"lot_multiplier": 1,"leverage_buy": [],"leverage_sell": [],"fees": [...],
+ "fees_maker": [..],"fee_volume_currency": "ZUSD","margin_call": 80,"margin_stop": 40
+}
+```
+
+## getTickerInformation(pair)
+
+Params
+
+pair (required) : a list of comma separated of assets pair, for example ETHUSD,XRPXBTC. 
+
+Returns a Promise with an array of pair assets and their info
+
+### Usage
+
+```javascript
+const Kraken = require('kraken');
+
+const kraken = new Kraken();
+
+kraken.getTickerInformation('LTCXBT').then((response) => {
+  console.log(response);
+}).catch(error => { console.log(error) });
+```
+Example response:
+
+```
+{ XLTCXXBT: 
+   { a: [ '0.01668000', '1', '1.000' ],
+     b: [ '0.01666600', '5', '5.000' ],
+     c: [ '0.01663200', '13.12281665' ],
+     v: [ '2165.85803457', '115056.75362181' ],
+     p: [ '0.01676613', '0.01694275' ],
+     t: [ 137, 6727 ],
+     l: [ '0.01661700', '0.01530000' ],
+     h: [ '0.01698100', '0.01864400' ],
+     o: '0.01672100' } }
+```
