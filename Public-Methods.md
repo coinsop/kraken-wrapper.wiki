@@ -197,3 +197,41 @@ Example response:
        ....
 }
 ```
+
+## getOrderBook({pair: null, count: null})
+
+Params
+
+pair (required) : a list of comma separated of assets pair, for example ETHUSD,XRPXBTC.
+count (optional): maximum number of asks/bids. 
+
+Returns an array of pair name and market depth.
+<pair_name> = pair name
+asks = ask side array of array entries(<price>, <volume>, <timestamp>)
+bids = bid side array of array entries(<price>, <volume>, <timestamp>)
+
+### Usage
+
+```javascript
+const Kraken = require('kraken');
+
+const kraken = new Kraken();
+
+kraken.getOrderBook({ pair: 'LTCXBT', count: 5 }).then((response) => {
+  console.log(response);
+}).catch(error => { console.log(error) });
+```
+Example response:
+
+```
+{ XLTCXXBT: 
+   { XLTCXXBT: 
+     { asks:  
+        [ [Array], [Array], [Array], [Array], [Array]  ], 
+       bids:
+         [ [Array], [Array], [Array], [Array], [Array]  ] 
+     } 
+   }
+}
+```
+
