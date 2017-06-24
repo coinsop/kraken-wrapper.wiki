@@ -235,3 +235,40 @@ Example response:
 }
 ```
 
+## getTrades({pair: null, since: null})
+
+Params
+
+pair (required) : a list of comma separated of assets pair, for example ETHUSD,XRPXBTC.
+since (optional): return trade data since given id.
+
+Returns an array of pair name and recent trade data.
+
+<pair_name> = pair name
+array of array entries(<price>, <volume>, <time>, <buy/sell>, <market/limit>, <miscellaneous>)
+last = id to be used as since when polling for new trade data
+
+### Usage
+
+```javascript
+const Kraken = require('kraken');
+
+const kraken = new Kraken();
+
+kraken.getTrades({ pair: 'LTCXBT' }).then((response) => {
+  console.log(response);
+}).catch(error => { console.log(error) });
+```
+Example response:
+
+```
+{ XLTCXXBT: 
+   [ [ '0.01659800', '7.18559300', 1498314525.2248, 's', 'l', '' ],
+     [ '0.01660300', '0.09800000', 1498314560.6664, 'b', 'l', '' ],
+     [ '0.01660300', '0.42893067', 1498314560.7941, 'b', 'l', '' ],
+     [ '0.01660300', '2.25975976', 1498314563.8699, 'b', 'l', '' ],
+     [ '0.01660300', '3.21991992', 1498314563.9101, 'b', 'l', '' ],
+     ...
+   ]
+}
+```
