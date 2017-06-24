@@ -151,3 +151,49 @@ Example response:
      h: [ '0.01698100', '0.01864400' ],
      o: '0.01672100' } }
 ```
+
+## getOHLC({pair: null, interval:1, since:null})
+
+Params
+
+pair (required) : a list of comma separated of assets pair, for example ETHUSD,XRPXBTC.
+interval: time frame interval in minutes (optional): 1 (default), 5, 15, 30, 60, 240, 1440, 10080, 21600
+since: return committed OHLC data since given id (optional.  exclusive)
+
+Returns an array of pair names and their ticker info on Open, High, Low, Close values.
+
+### Usage
+
+```javascript
+const Kraken = require('kraken');
+
+const kraken = new Kraken();
+
+kraken.getOHLC({ pair: 'LTCXBT', interval: 1, since: 1497268800}).then((response) => {
+  console.log(response);
+}).catch(error => { console.log(error) });
+```
+Example response:
+
+```
+{ XLTCXXBT: 
+   [ [ 1498293000,
+       '0.016443',
+       '0.016443',
+       '0.016443',
+       '0.016443',
+       '0.000000',
+       '0.00000000',
+       0 ],
+     [ 1498293060,
+       '0.016443',
+       '0.016443',
+       '0.016443',
+       '0.016443',
+       '0.000000',
+       '0.00000000',
+       0 ],
+     [ 1498293120,
+       ....
+}
+```
