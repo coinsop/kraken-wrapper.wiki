@@ -240,7 +240,7 @@ Example response:
 Params
 
 pair (required) : a list of comma separated of assets pair, for example ETHUSD,XRPXBTC.
-since (optional): return trade data since given id.
+since (optional): return trade data since given id (exclusive).
 
 Returns an array of pair name and recent trade data.
 
@@ -269,6 +269,46 @@ Example response:
      [ '0.01660300', '2.25975976', 1498314563.8699, 'b', 'l', '' ],
      [ '0.01660300', '3.21991992', 1498314563.9101, 'b', 'l', '' ],
      ...
-   ]
+   ],
+   last: 1498339591
+}
+```
+
+## getSpread({pair: null, since: null})
+
+Params
+
+pair (required) : a list of comma separated of assets pair, for example ETHUSD,XRPXBTC.
+since (optional): return trade data since given id (inclusive).
+> Note: "since" is inclusive so any returned data with the same time as the previous set should overwrite all of > the previous set's entries at that time
+
+Returns an array of pair name and recent spread data.
+
+<pair_name> = pair name
+array of array entries(<time>, <bid>, <ask>)
+last = id to be used as since when polling for new trade data
+
+### Usage
+
+```javascript
+const Kraken = require('kraken');
+
+const kraken = new Kraken();
+
+kraken.getSpread({ pair: 'LTCXBT' }).then((response) => {
+  console.log(response);
+}).catch(error => { console.log(error) });
+```
+Example response:
+
+```
+{ XLTCXXBT: 
+   [ [ 1498338834, '0.01653900', '0.01660500' ],
+     [ 1498338834, '0.01654000', '0.01660500' ],
+     [ 1498338838, '0.01654100', '0.01660500' ],
+     [ 1498338842, '0.01654100', '0.01660400' ],
+     ...
+   ],
+   last: 1498339591
 }
 ```
