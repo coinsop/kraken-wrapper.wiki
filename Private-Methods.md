@@ -50,6 +50,8 @@ e = equity = trade balance + unrealized net profit/loss
 mf = free margin = equity - initial margin (maximum margin available to open new positions)
 ml = margin level = (equity / initial margin) * 100
 
+> Rates used for the floating valuation is the midpoint of the best bid and ask prices
+
 Example response:
 ```
 { eb: '772.2627',  tb: '0.0000',  m: '0.0000',  n: '0.0000',  c: '0.0000',  v: '0.0000', e: '0.0000',  mf: '0.0000' }
