@@ -4,6 +4,8 @@ This are the endpoints that require authentication, you must configure a API key
 
 Returns a Promise with an object of asset names and balance amount.
 
+[Documentation API Link](https://www.kraken.com/en-us/help/api#get-account-balance)
+
 ### Usage
 
 ```javascript
@@ -24,6 +26,8 @@ Example response:
 ## getTradeBalance()
 
 Returns a Promise with an object of trade balance info.
+
+[Documentation API Link](https://www.kraken.com/en-us/help/api#get-trade-balance)
 
 ### Usage
 
