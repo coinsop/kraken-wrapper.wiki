@@ -36,7 +36,7 @@ kraken.getTradeBalance().then((response) => {
   console.log(response);
 }).catch(error => console.log(error));
 ```
-> Note: Kraken gives to parameters aclass and assets but it appear that this doesn't work for now.
+> Note: Kraken give two parameters aclass and assets but it appear that there are not working.
 
 ### Response parameters
 
