@@ -1,5 +1,3 @@
-# Public Methods
-
 This are the endpoints that no require authentication.
 
 ## getTime()
